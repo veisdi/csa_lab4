@@ -1,0 +1,10 @@
+[tool.ruff]
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+# The formatter leaves intact long strings in trace, diagnostic and diagram labels.
+ignore = ["E501"]
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["isa.py", "translator.py", "linker.py", "preprocessor.py", "datapath.py", "control_unit.py", "microcode.py", "machine.py", "golden_trace.py"]

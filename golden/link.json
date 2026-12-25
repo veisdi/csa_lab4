@@ -1,0 +1,57 @@
+{
+  "sources": [
+    ".equ ENABLE, 1\n.macro invoke target\nCALL \\target\n.endm\n.extern emit\n.if ENABLE\ninvoke emit\n.else\nMOV R0, 0\n.endif\nHALT\n.data\n.byte 99\n",
+    ".global emit\n.text\nemit:\nMOV R0, msg\nMOV R1, [R0]\nMOV [OUTPUT], R1\nRET\n.data\nmsg:\n.string \"X\"\n"
+  ],
+  "code": "0c2000000c0000000000000001402000010000000141c00001be41000d000000",
+  "data": "635800",
+  "input": "",
+  "output": "58",
+  "trace": [
+    "1: mPC=00 0101 FETCH a=0 ->01 PC=0000->0004 IR=0000200c CALL SP=fff0 ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] OB=[(<Mode.IMM: 0>, None)] ext=0/1 bus=IMEM.R32[0000]=0000200c",
+    "2: mPC=01 0102 FIXED_EXT a=0 ->04 PC=0004->0008 IR=0000200c CALL SP=fff0 ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] OB=[(<Mode.IMM: 0>, 12)] ext=1/1 bus=IMEM.R32[0004]=0000000c",
+    "3: mPC=04 0014 DISPATCH a=0 ->1d PC=0008->0008 IR=0000200c CALL SP=fff0 ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=-",
+    "4: mPC=1d 1e0d CALL_TARGET a=0 ->1e PC=0008->0008 IR=0000200c CALL SP=fff0 ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] bus=-",
+    "5: mPC=1e 000e CALL_PUSH a=0 ->00 PC=0008->000c IR=0000200c CALL SP=ffec ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] bus=DMEM.W32[ffec]=8",
+    "6: mPC=00 0101 FETCH a=0 ->01 PC=000c->0010 IR=00204001 MOV SP=ffec ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] OB=[(<Mode.REG: 1>, 0), (<Mode.IMM: 0>, None)] ext=1/2 bus=IMEM.R32[000c]=00204001",
+    "7: mPC=01 0102 FIXED_EXT a=0 ->04 PC=0010->0014 IR=00204001 MOV SP=ffec ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] OB=[(<Mode.REG: 1>, 0), (<Mode.IMM: 0>, 1)] ext=2/2 bus=IMEM.R32[0010]=00000001",
+    "8: mPC=04 0014 DISPATCH a=0 ->06 PC=0014->0014 IR=00204001 MOV SP=ffec ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] bus=-",
+    "9: mPC=06 0706 MOVE a=0 ->00 PC=0014->0014 IR=00204001 MOV SP=ffec ---- R=[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] bus=-",
+    "10: mPC=00 0101 FETCH a=0 ->04 PC=0014->0018 IR=00c04101 MOV SP=ffec ---- R=[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] OB=[(<Mode.REG: 1>, 1), (<Mode.INDIRECT: 3>, 0)] ext=2/2 bus=IMEM.R32[0014]=00c04101",
+    "11: mPC=04 0014 DISPATCH a=0 ->06 PC=0018->0018 IR=00c04101 MOV SP=ffec ---- R=[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] bus=-",
+    "12: mPC=06 0706 MOVE a=0 ->00 PC=0018->0018 IR=00c04101 MOV SP=ffec ---- R=[1, 88, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] bus=DMEM.R32[0001]=58",
+    "13: mPC=00 0101 FETCH a=0 ->04 PC=0018->001c IR=0041be01 MOV SP=ffec ---- R=[1, 88, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] OB=[(<Mode.DIRECT: 2>, 65524), (<Mode.REG: 1>, 1)] ext=2/2 bus=IMEM.R32[0018]=0041be01",
+    "14: mPC=04 0014 DISPATCH a=0 ->06 PC=001c->001c IR=0041be01 MOV SP=ffec ---- R=[1, 88, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] bus=-",
+    "15: mPC=06 0706 MOVE a=0 ->00 PC=001c->001c IR=0041be01 MOV SP=ffec ---- R=[1, 88, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] bus=OUTPUT:58",
+    "16: mPC=00 0101 FETCH a=0 ->04 PC=001c->0020 IR=0000000d RET SP=ffec ---- R=[1, 88, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] OB=[] ext=0/0 bus=IMEM.R32[001c]=0000000d",
+    "17: mPC=04 0014 DISPATCH a=0 ->1f PC=0020->0020 IR=0000000d RET SP=ffec ---- R=[1, 88, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] bus=-",
+    "18: mPC=1f 000f RET a=0 ->00 PC=0020->0008 IR=0000000d RET SP=fff0 ---- R=[1, 88, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] bus=DMEM.R32[ffec]=8",
+    "19: mPC=00 0101 FETCH a=0 ->04 PC=0008->000c IR=00000000 HALT SP=fff0 ---- R=[1, 88, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] OB=[] ext=0/0 bus=IMEM.R32[0008]=00000000",
+    "20: mPC=04 0014 DISPATCH a=0 ->05 PC=000c->000c IR=00000000 HALT SP=fff0 ---- R=[1, 88, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] bus=-",
+    "21: mPC=05 0005 HALT a=0 ->00 PC=000c->000c IR=00000000 HALT SP=fff0 ---- R=[1, 88, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12] bus=-"
+  ],
+  "listing": [
+    "0000 - 0C200000 0C000000 - CALL emit",
+    "0008 - 00000000 - HALT",
+    "000C - 01402000 01000000 - MOV R0, msg",
+    "0014 - 0141C000 - MOV R1, [R0]",
+    "0018 - 01BE4100 - MOV [OUTPUT], R1",
+    "001C - 0D000000 - RET"
+  ],
+  "input_text": "",
+  "output_text": "X",
+  "ticks": 21,
+  "stop_reason": "HALT",
+  "instructions": 6,
+  "parameters": {
+    "tick_limit": 500000,
+    "input_port": 65520,
+    "output_port": 65524
+  },
+  "memory_changes": [
+    {
+      "address": 65516,
+      "bytes": "08"
+    }
+  ]
+}

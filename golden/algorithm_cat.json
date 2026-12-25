@@ -1,0 +1,62 @@
+{
+  "name": "cat",
+  "input": "616263",
+  "output": "616263",
+  "sources": {
+    "examples/cat.asm": ".text\nloop:\n    MOVB R0, [INPUT]\n    MOVB [OUTPUT], R0\n    JMP loop\n"
+  },
+  "code": "1640bd0016be40000820000000000000",
+  "data": "",
+  "ticks": 33,
+  "trace": [
+    "1: mPC=00 0101 FETCH a=0 ->04 PC=0000->0004 IR=00bd4016 MOVB SP=fff0 ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] OB=[(<Mode.REG: 1>, 0), (<Mode.DIRECT: 2>, 65520)] ext=2/2 bus=IMEM.R32[0000]=00bd4016",
+    "2: mPC=04 0014 DISPATCH a=0 ->32 PC=0004->0004 IR=00bd4016 MOVB SP=fff0 ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=-",
+    "3: mPC=32 3326 MOVE a=1 ->00 PC=0004->0004 IR=00bd4016 MOVB SP=fff0 ---- R=[97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=INPUT:61",
+    "4: mPC=00 0101 FETCH a=0 ->04 PC=0004->0008 IR=0040be16 MOVB SP=fff0 ---- R=[97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] OB=[(<Mode.DIRECT: 2>, 65524), (<Mode.REG: 1>, 0)] ext=2/2 bus=IMEM.R32[0004]=0040be16",
+    "5: mPC=04 0014 DISPATCH a=0 ->32 PC=0008->0008 IR=0040be16 MOVB SP=fff0 ---- R=[97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=-",
+    "6: mPC=32 3326 MOVE a=1 ->00 PC=0008->0008 IR=0040be16 MOVB SP=fff0 ---- R=[97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=OUTPUT:61",
+    "7: mPC=00 0101 FETCH a=0 ->01 PC=0008->000c IR=00002008 JMP SP=fff0 ---- R=[97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] OB=[(<Mode.IMM: 0>, None)] ext=0/1 bus=IMEM.R32[0008]=00002008",
+    "8: mPC=01 0102 FIXED_EXT a=0 ->04 PC=000c->0010 IR=00002008 JMP SP=fff0 ---- R=[97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] OB=[(<Mode.IMM: 0>, 0)] ext=1/1 bus=IMEM.R32[000c]=00000000",
+    "9: mPC=04 0014 DISPATCH a=0 ->19 PC=0010->0010 IR=00002008 JMP SP=fff0 ---- R=[97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=-",
+    "10: mPC=19 000c BRANCH a=0 ->00 PC=0010->0000 IR=00002008 JMP SP=fff0 ---- R=[97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=-",
+    "11: mPC=00 0101 FETCH a=0 ->04 PC=0000->0004 IR=00bd4016 MOVB SP=fff0 ---- R=[97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] OB=[(<Mode.REG: 1>, 0), (<Mode.DIRECT: 2>, 65520)] ext=2/2 bus=IMEM.R32[0000]=00bd4016",
+    "12: mPC=04 0014 DISPATCH a=0 ->32 PC=0004->0004 IR=00bd4016 MOVB SP=fff0 ---- R=[97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=-",
+    "13: mPC=32 3326 MOVE a=1 ->00 PC=0004->0004 IR=00bd4016 MOVB SP=fff0 ---- R=[98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=INPUT:62",
+    "14: mPC=00 0101 FETCH a=0 ->04 PC=0004->0008 IR=0040be16 MOVB SP=fff0 ---- R=[98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] OB=[(<Mode.DIRECT: 2>, 65524), (<Mode.REG: 1>, 0)] ext=2/2 bus=IMEM.R32[0004]=0040be16",
+    "15: mPC=04 0014 DISPATCH a=0 ->32 PC=0008->0008 IR=0040be16 MOVB SP=fff0 ---- R=[98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=-",
+    "16: mPC=32 3326 MOVE a=1 ->00 PC=0008->0008 IR=0040be16 MOVB SP=fff0 ---- R=[98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=OUTPUT:62",
+    "17: mPC=00 0101 FETCH a=0 ->01 PC=0008->000c IR=00002008 JMP SP=fff0 ---- R=[98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] OB=[(<Mode.IMM: 0>, None)] ext=0/1 bus=IMEM.R32[0008]=00002008",
+    "18: mPC=01 0102 FIXED_EXT a=0 ->04 PC=000c->0010 IR=00002008 JMP SP=fff0 ---- R=[98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] OB=[(<Mode.IMM: 0>, 0)] ext=1/1 bus=IMEM.R32[000c]=00000000",
+    "19: mPC=04 0014 DISPATCH a=0 ->19 PC=0010->0010 IR=00002008 JMP SP=fff0 ---- R=[98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=-",
+    "20: mPC=19 000c BRANCH a=0 ->00 PC=0010->0000 IR=00002008 JMP SP=fff0 ---- R=[98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=-",
+    "21: mPC=00 0101 FETCH a=0 ->04 PC=0000->0004 IR=00bd4016 MOVB SP=fff0 ---- R=[98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] OB=[(<Mode.REG: 1>, 0), (<Mode.DIRECT: 2>, 65520)] ext=2/2 bus=IMEM.R32[0000]=00bd4016",
+    "22: mPC=04 0014 DISPATCH a=0 ->32 PC=0004->0004 IR=00bd4016 MOVB SP=fff0 ---- R=[98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=-",
+    "23: mPC=32 3326 MOVE a=1 ->00 PC=0004->0004 IR=00bd4016 MOVB SP=fff0 ---- R=[99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=INPUT:63",
+    "24: mPC=00 0101 FETCH a=0 ->04 PC=0004->0008 IR=0040be16 MOVB SP=fff0 ---- R=[99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] OB=[(<Mode.DIRECT: 2>, 65524), (<Mode.REG: 1>, 0)] ext=2/2 bus=IMEM.R32[0004]=0040be16",
+    "25: mPC=04 0014 DISPATCH a=0 ->32 PC=0008->0008 IR=0040be16 MOVB SP=fff0 ---- R=[99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=-",
+    "26: mPC=32 3326 MOVE a=1 ->00 PC=0008->0008 IR=0040be16 MOVB SP=fff0 ---- R=[99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=OUTPUT:63",
+    "27: mPC=00 0101 FETCH a=0 ->01 PC=0008->000c IR=00002008 JMP SP=fff0 ---- R=[99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] OB=[(<Mode.IMM: 0>, None)] ext=0/1 bus=IMEM.R32[0008]=00002008",
+    "28: mPC=01 0102 FIXED_EXT a=0 ->04 PC=000c->0010 IR=00002008 JMP SP=fff0 ---- R=[99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] OB=[(<Mode.IMM: 0>, 0)] ext=1/1 bus=IMEM.R32[000c]=00000000",
+    "29: mPC=04 0014 DISPATCH a=0 ->19 PC=0010->0010 IR=00002008 JMP SP=fff0 ---- R=[99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=-",
+    "30: mPC=19 000c BRANCH a=0 ->00 PC=0010->0000 IR=00002008 JMP SP=fff0 ---- R=[99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=-",
+    "31: mPC=00 0101 FETCH a=0 ->04 PC=0000->0004 IR=00bd4016 MOVB SP=fff0 ---- R=[99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] OB=[(<Mode.REG: 1>, 0), (<Mode.DIRECT: 2>, 65520)] ext=2/2 bus=IMEM.R32[0000]=00bd4016",
+    "32: mPC=04 0014 DISPATCH a=0 ->32 PC=0004->0004 IR=00bd4016 MOVB SP=fff0 ---- R=[99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=-",
+    "33: mPC=32 3326 MOVE a=1 ->32 PC=0004->0004 IR=00bd4016 MOVB SP=fff0 ---- R=[99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=INPUT EOF"
+  ],
+  "memory_prefix": "0000000000000000",
+  "listing": [
+    "0000 - 1640BD00 - MOVB R0, [INPUT]",
+    "0004 - 16BE4000 - MOVB [OUTPUT], R0",
+    "0008 - 08200000 00000000 - JMP loop"
+  ],
+  "input_text": "abc",
+  "output_text": "abc",
+  "stop_reason": "INPUT_EOF",
+  "instructions": 9,
+  "parameters": {
+    "tick_limit": 500000,
+    "input_port": 65520,
+    "output_port": 65524
+  },
+  "memory_changes": []
+}

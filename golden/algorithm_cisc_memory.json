@@ -1,0 +1,68 @@
+{
+  "name": "cisc_memory",
+  "input": "",
+  "output": "41",
+  "sources": {
+    "examples/cisc_memory.asm": ".text\n    ADD [0], [4]            ; two reads and one write through the same port\n    MOV R0, [0]\n    MOVB [OUTPUT], R0       ; 'A'\n    SUM [8], [0], -2, 4, 33 ; variable arity, CISC and a long immediate\n    HALT\n.data\n    .word 40, 25, 0\n"
+  },
+  "code": "028084000140800016be40000e05000088000000800000003e00000004000000200000002100000000000000",
+  "data": "280000001900000000000000",
+  "listing": [
+    "0000 - 02808400 - ADD [0], [4]",
+    "0004 - 01408000 - MOV R0, [0]",
+    "0008 - 16BE4000 - MOVB [OUTPUT], R0",
+    "000C - 0E050000 88000000 80000000 3E000000 04000000 20000000 21000000 - SUM [8], [0], -2, 4, 33",
+    "0028 - 00000000 - HALT"
+  ],
+  "input_text": "",
+  "output_text": "A",
+  "ticks": 28,
+  "stop_reason": "HALT",
+  "trace": [
+    "1: mPC=00 0101 FETCH a=0 ->04 PC=0000->0004 IR=00848002 ADD SP=fff0 ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] OB=[(<Mode.DIRECT: 2>, 0), (<Mode.DIRECT: 2>, 4)] ext=2/2 bus=IMEM.R32[0000]=00848002",
+    "2: mPC=04 0014 DISPATCH a=0 ->08 PC=0004->0004 IR=00848002 ADD SP=fff0 ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] bus=-",
+    "3: mPC=08 0908 ALU a=0 ->09 PC=0004->0004 IR=00848002 ADD SP=fff0 ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40] bus=DMEM.R32[0000]=28",
+    "4: mPC=09 0a09 ALU_LATCHED a=0 ->0a PC=0004->0004 IR=00848002 ADD SP=fff0 ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] bus=DMEM.R32[0004]=19",
+    "5: mPC=0a 0007 WRITE a=0 ->00 PC=0004->0004 IR=00848002 ADD SP=fff0 ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] bus=DMEM.W32[0000]=41",
+    "6: mPC=00 0101 FETCH a=0 ->04 PC=0004->0008 IR=00804001 MOV SP=fff0 ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] OB=[(<Mode.REG: 1>, 0), (<Mode.DIRECT: 2>, 0)] ext=2/2 bus=IMEM.R32[0004]=00804001",
+    "7: mPC=04 0014 DISPATCH a=0 ->06 PC=0008->0008 IR=00804001 MOV SP=fff0 ---- R=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] bus=-",
+    "8: mPC=06 0706 MOVE a=0 ->00 PC=0008->0008 IR=00804001 MOV SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] bus=DMEM.R32[0000]=41",
+    "9: mPC=00 0101 FETCH a=0 ->04 PC=0008->000c IR=0040be16 MOVB SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] OB=[(<Mode.DIRECT: 2>, 65524), (<Mode.REG: 1>, 0)] ext=2/2 bus=IMEM.R32[0008]=0040be16",
+    "10: mPC=04 0014 DISPATCH a=0 ->32 PC=000c->000c IR=0040be16 MOVB SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] bus=-",
+    "11: mPC=32 3326 MOVE a=1 ->00 PC=000c->000c IR=0040be16 MOVB SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] bus=OUTPUT:41",
+    "12: mPC=00 0101 FETCH a=0 ->02 PC=000c->0010 IR=0000050e SUM SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] OB=[] ext=0/5 bus=IMEM.R32[000c]=0000050e",
+    "13: mPC=02 0303 SUM_DESC a=0 ->02 PC=0010->0014 IR=0000050e SUM SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] OB[0]=(<Mode.DIRECT: 2>, 8) count=5 bus=IMEM.R32[0010]=00000088",
+    "14: mPC=02 0303 SUM_DESC a=0 ->02 PC=0014->0018 IR=0000050e SUM SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] OB[1]=(<Mode.DIRECT: 2>, 0) count=5 bus=IMEM.R32[0014]=00000080",
+    "15: mPC=02 0303 SUM_DESC a=0 ->02 PC=0018->001c IR=0000050e SUM SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] OB[2]=(<Mode.IMM: 0>, 4294967294) count=5 bus=IMEM.R32[0018]=0000003e",
+    "16: mPC=02 0303 SUM_DESC a=0 ->02 PC=001c->0020 IR=0000050e SUM SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] OB[3]=(<Mode.IMM: 0>, 4) count=5 bus=IMEM.R32[001c]=00000004",
+    "17: mPC=02 0303 SUM_DESC a=0 ->03 PC=0020->0024 IR=0000050e SUM SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] OB[4]=(<Mode.IMM: 0>, None) count=5 bus=IMEM.R32[0020]=00000020",
+    "18: mPC=03 0204 SUM_EXT a=0 ->04 PC=0024->0028 IR=0000050e SUM SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] OB[4]=(<Mode.IMM: 0>, 33) count=5 bus=IMEM.R32[0024]=00000021",
+    "19: mPC=04 0014 DISPATCH a=0 ->20 PC=0028->0028 IR=0000050e SUM SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] bus=-",
+    "20: mPC=20 210a SUM_START a=0 ->21 PC=0028->0028 IR=0000050e SUM SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] idx=1/5 bus=-",
+    "21: mPC=21 220b SUM_MORE a=0 ->21 PC=0028->0028 IR=0000050e SUM SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65] idx=2/5 bus=DMEM.R32[0000]=41",
+    "22: mPC=21 220b SUM_MORE a=0 ->21 PC=0028->0028 IR=0000050e SUM SP=fff0 --C- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 63] idx=3/5 bus=-",
+    "23: mPC=21 220b SUM_MORE a=0 ->21 PC=0028->0028 IR=0000050e SUM SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 67] idx=4/5 bus=-",
+    "24: mPC=21 220b SUM_MORE a=0 ->22 PC=0028->0028 IR=0000050e SUM SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100] idx=5/5 bus=-",
+    "25: mPC=22 0007 WRITE a=0 ->00 PC=0028->0028 IR=0000050e SUM SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100] bus=DMEM.W32[0008]=64",
+    "26: mPC=00 0101 FETCH a=0 ->04 PC=0028->002c IR=00000000 HALT SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100] OB=[] ext=0/0 bus=IMEM.R32[0028]=00000000",
+    "27: mPC=04 0014 DISPATCH a=0 ->05 PC=002c->002c IR=00000000 HALT SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100] bus=-",
+    "28: mPC=05 0005 HALT a=0 ->00 PC=002c->002c IR=00000000 HALT SP=fff0 ---- R=[65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100] bus=-"
+  ],
+  "memory_prefix": "410000001900000064000000",
+  "instructions": 5,
+  "parameters": {
+    "tick_limit": 500000,
+    "input_port": 65520,
+    "output_port": 65524
+  },
+  "memory_changes": [
+    {
+      "address": 0,
+      "bytes": "41"
+    },
+    {
+      "address": 8,
+      "bytes": "64"
+    }
+  ]
+}
