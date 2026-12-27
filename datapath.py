@@ -17,6 +17,10 @@ from isa import (
 )
 
 
+class InputEOF(StopIteration):
+    """The processor requested a byte from an exhausted input stream."""
+
+
 def signed(x: int) -> int:
     x &= MASK
     return x if x < 2**31 else x - 2**32
@@ -39,7 +43,7 @@ def calculate(op: str, a: int, b: int) -> tuple[int, Flags]:
         carry = a + b > MASK
     elif op in ("SUB", "CMP"):
         raw = sa - sb
-        carry = a >= b  # no borrow
+        carry = a >= b
     elif op == "MUL":
         raw = sa * sb
         carry = a * b > MASK
@@ -76,8 +80,6 @@ class DataPath:
         self.sp = INPUT
         self.ir = 0
         self.flags = Flags()
-        # Logically a 255-entry 34-bit operand buffer (mode + 32-bit value).
-        # None is an unfilled extension; decoder bookkeeping is separate.
         self.operands: list[tuple[Mode, int | None]] = []
         self.count = self.index = self.extension_cursor = 0
         self.bus_event = "-"
@@ -110,7 +112,10 @@ class DataPath:
             raise ValueError("invalid width")
         if addr == INPUT:
             self.bus_event = "INPUT EOF"
-            value = next(self.input)
+            try:
+                value = next(self.input)
+            except StopIteration as exc:
+                raise InputEOF from exc
             if not 0 <= value <= 255:
                 raise ValueError("input token is not a byte")
             self.bus_event = f"INPUT:{value:02x}"
@@ -190,8 +195,6 @@ class DataPath:
         n = len(self.operands)
         if not (3 <= n <= MAX_OPERANDS if op == "SUM" else n == operand_count(op)):
             raise ValueError("invalid operand count")
-        # SUM descriptors and extensions were checked as they were fetched.
-        # Only the destination mode needs an extra check.
         for i in range(1 if op == "SUM" else n):
             mode, value = self.operand(i)
             if (op in VECTOR_ALU or op in ("VLOAD", "VSTORE") and i == 0) and (

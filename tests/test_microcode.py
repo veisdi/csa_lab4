@@ -150,3 +150,26 @@ def test_vector_ports(tmp_path: Path) -> None:
     assert sum(" VECTOR_READ " in x for x in m.trace) == 4
     assert sum(" VECTOR_WRITE " in x for x in m.trace) == 4
     assert sum(" VECTOR_ALU " in x for x in m.trace) == 1
+
+
+def test_halt_and_eof_latch_distinct_states(tmp_path: Path) -> None:
+    for source, reason in [
+        ("HALT", StopReason.HALT),
+        ("MOVB R0, [INPUT]", StopReason.INPUT_EOF),
+    ]:
+        m = machine(tmp_path, source)
+        m.r[0] = 123
+        m.tick()
+        m.tick()
+        entry = m.cu.mpc
+        m.tick()
+        assert m.halted and m.stop_reason == reason
+        assert m.r[0] == 123 and m.pc == 4
+        if reason == StopReason.INPUT_EOF:
+            assert m.cu.mpc == entry and m.instructions == 0
+        else:
+            assert m.cu.mpc == 0 and m.instructions == 1
+        state = (m.cu.mpc, m.ticks, m.instructions, m.pc, len(m.trace))
+        m.tick()
+        assert (m.cu.mpc, m.ticks, m.instructions, m.pc, len(m.trace)) == state
+        assert m.halted and m.stop_reason == reason

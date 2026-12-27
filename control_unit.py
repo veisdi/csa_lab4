@@ -1,7 +1,7 @@
 import struct
 from enum import StrEnum
 
-from datapath import DataPath, Flags, calculate
+from datapath import DataPath, Flags, InputEOF, calculate
 from isa import (
     BRANCHES,
     MASK,
@@ -62,10 +62,11 @@ class ControlUnit:
         self.ticks += 1
         old_pc = d.pc
         try:
-            self.mpc = self.apply(signal, arg, target)
-        except StopIteration:
+            next_mpc = self.apply(signal, arg, target)
+        except InputEOF:
             self.stop_reason = StopReason.INPUT_EOF
         else:
+            self.mpc = next_mpc
             if self.mpc == FETCH_ADDRESS or self.stop_reason == StopReason.HALT:
                 self.instructions += 1
         if self.record_trace:
